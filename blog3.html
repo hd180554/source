@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Home Trends 2025</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+</head>
+
+<body>
+    <nav class="site-nav">
+        <div class="site-title">GharBazaar</div>
+        <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+        <ul id="menu">
+            <li><a href="home.html">Home</a></li>
+            <li><a href="offers.html">Offers</a></li>
+            <li><a href="featured.html">Featured</a></li>
+            <li><a href="product.html">Products</a></li>
+            <li><a href="blog.html" class="active">Blog</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </nav>
+
+    <section class="blog-detail container" data-aos="fade-up">
+        <h1>Smart Home Trends 2025</h1>
+        <p class="blog-meta">Posted on: 01 Oct 2025 | Author: Admin</p>
+        <img src="images/blog3.avif" alt="Smart Home Trends" class="blog-image">
+        <div class="blog-content">
+            <p>Smart home technology is evolving rapidly. Here are the top trends to watch in 2025:</p>
+            <h2>1. Voice-Controlled Devices</h2>
+            <p>From lights to appliances, voice assistants will dominate.</p>
+            <h2>2. Energy Management</h2>
+            <p>Smart thermostats and meters to optimize energy usage.</p>
+            <h2>3. Home Security Innovations</h2>
+            <p>AI-powered cameras and smart locks improve safety.</p>
+            <h2>4. Smart Appliances</h2>
+            <p>Refrigerators, ovens, and washing machines with automation features.</p>
+            <h2>5. Integrated Home Ecosystems</h2>
+            <p>Devices working seamlessly together for convenience and efficiency.</p>
+            <p>Keeping up with these trends ensures your home is efficient, secure, and future-ready.</p>
+            <a href="home.html" class="btn">Back to Blog</a>
+        </div>
+    </section>
+
+    <script>
+        AOS.init({ duration: 1000, once: true });
+        const hamburger = document.getElementById("hamburger");
+        const menu = document.getElementById("menu");
+        const navLinks = document.querySelectorAll(".site-nav ul li a");
+        hamburger.addEventListener("click", () => menu.classList.toggle("show"));
+        navLinks.forEach(link => link.addEventListener("click", () => menu.classList.remove("show")));
+    </script>
+</body>
+
+</html>

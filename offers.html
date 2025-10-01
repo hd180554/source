@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GharBazaar </title>
+
+    <!-- AOS CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <!-- Google Fonts -->
+    <link href="./fontawesome-free-5.15.4-web/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="site-nav">
+        <div class="site-title">GharBazaar</div>
+
+        <!-- Hamburger -->
+        <div class="hamburger" id="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+
+        <!-- Navigation Menu -->
+        <ul id="menu">
+            <li><a href="home.html">Home</a></li>
+            <li><a href="offers.html" class="active">Offers</a></li>
+            <li><a href="featured.html">Featured</a></li>
+            <li><a href="product.html">Products</a></li>
+            <li><a href="aboutus.html">Aboutus</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Current Offers -->
+    <section class="offers" id="offers">
+        <h2 data-aos="fade-up">Current Offers</h2>
+        <!-- Countdown Timer -->
+        <div class="countdown" id="countdown" data-aos="fade-up"></div>
+        <div class="cards">
+            <div class="card" data-aos="fade-right">
+                <img src="images/blender.avif" alt="Offer 1">
+                <h3>50% Off Sale</h3>
+                <p>Get half price on selected items this week only!</p>
+            </div>
+            <div class="card" data-aos="fade-up">
+                <img src="images/Gaming Console.avif" alt="Offer 2">
+                <h3>Buy 1 Get 1 Free</h3>
+                <p>Exclusive BOGO deals across categories.</p>
+            </div>
+            <div class="card" data-aos="fade-left">
+                <img src="images/coffe maker.avif" alt="Offer 3">
+                <h3>Clearance Sale</h3>
+                <p>Last chance deals – while stock lasts.</p>
+            </div>
+        </div>
+        <!-- Second row -->
+        <div class="cards">
+            <div class="card" data-aos="fade-right">
+                <img src="images/refrigeration1.webp" alt="Offer 4">
+                <h3>Festive Discount</h3>
+                <p>Celebrate the season with up to 40% off on premium refrigerators.</p>
+                <a href="#" class="btn">Shop Now</a>
+            </div>
+            <div class="card" data-aos="fade-up">
+                <img src="images/washing machine.webp" alt="Offer 5">
+                <h3>Combo Offer</h3>
+                <p>Buy a washing machine & dryer together and save ₹5,000 instantly.</p>
+                <a href="#" class="btn">Shop Now</a>
+            </div>
+            <div class="card" data-aos="fade-left">
+                <img src="images/microwave oven.avif" alt="Offer 6">
+                <h3>Seasonal Sale</h3>
+                <p>Special discounts on kitchen appliances – limited-time only!</p>
+                <a href="#" class="btn">Shop Now</a>
+            </div>
+        </div>
+
+        <!-- View All Button -->
+        <div class="view-all" data-aos="fade-up">
+            <a href="product.html" class="btn">View All Offers</a>
+        </div>
+    </section>
+
+    <footer id="footer">
+        <div class="footer-container">
+            <!-- About -->
+            <div class="footer-about">
+                <h3>GharBazaar</h3>
+                <p>Providing the best products and services for your home and lifestyle. Stay connected for the latest
+                    offers and updates.</p>
+            </div>
+
+            <!-- Links -->
+            <div class="footer-links">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="home.html" class="active">Home</a></li>
+                    <li><a href="offers.html">Offers</a></li>
+                    <li><a href="featured.html">Featured</a></li>
+                    <li><a href="product.html">Products</a></li>
+                    <li><a href="aboutus.html">About Us</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+
+            <!-- Contact -->
+            <div class="footer-contact">
+                <h3>Contact Us</h3>
+                <p>Email: info@GharBazaar.com</p>
+                <p>Phone: +91 12345 67890</p>
+                <p>Address: 123 Main Street, City, Country</p>
+            </div>
+        </div>
+
+        <!-- Social Media -->
+        <div class="footer-social">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+        </div>
+
+        <!-- Bottom -->
+        <div class="footer-bottom">
+            <div class="credit"> Created by <span>Lng Solutions</span> | All Rights Reserved! </div>
+        </div>
+    </footer>
+    <!-- GSAP + AOS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({
+            duration: 1000,
+            once: true
+        });
+
+        // Navbar active link highlight on scroll
+        const sections = document.querySelectorAll("section, header");
+        const navLinks = document.querySelectorAll(".site-nav ul li a");
+
+        window.addEventListener("scroll", () => {
+            let current = "";
+            sections.forEach((section) => {
+                const sectionTop = section.offsetTop - 150;
+                if (scrollY >= sectionTop) {
+                    current = section.getAttribute("id");
+                }
+            });
+
+            navLinks.forEach((link) => {
+                link.classList.remove("active");
+                if (link.getAttribute("href") === "#" + current) {
+                    link.classList.add("active");
+                }
+            });
+        });
+
+        // GSAP Hero Animations
+        gsap.from("header h1", { y: -100, opacity: 0, duration: 1 });
+        gsap.from("header p", { y: 50, opacity: 0, duration: 1, delay: 0.5 });
+        gsap.from("header a", { scale: 0, opacity: 1, duration: 0.8, delay: 1 });
+
+        // Hamburger menu toggle
+        const hamburger = document.getElementById("hamburger");
+        const menu = document.getElementById("menu");
+
+        hamburger.addEventListener("click", () => {
+            menu.classList.toggle("show");
+        });
+
+        // Close menu on link click
+        navLinks.forEach(link => {
+            link.addEventListener("click", () => {
+                menu.classList.remove("show");
+            });
+        });
+
+        // Countdown Timer (set for 3 days from now)
+        const countdownEl = document.getElementById("countdown");
+        const endDate = new Date();
+        endDate.setDate(endDate.getDate() + 3);
+
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const distance = endDate - now;
+
+            if (distance < 0) {
+                countdownEl.innerHTML = "⏰ Offer Expired!";
+                return;
+            }
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            countdownEl.innerHTML = `⏳ Hurry! Offer ends in ${days}d ${hours}h ${minutes}m ${seconds}s`;
+        }
+
+        setInterval(updateCountdown, 1000);
+    </script>
+    <script src="js/script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Detail - Vacuum Cleaner</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <!-- Navbar -->
+    <nav class="site-nav">
+        <div class="site-title">GharBazaar</div>
+        <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+        <ul id="menu">
+            <li><a href="home.html">Home</a></li>
+            <li><a href="offers.html">Offers</a></li>
+            <li><a href="featured.html">Featured</a></li>
+            <li><a href="product.html" class="active">Products</a></li>
+            <li><a href="aboutus.html">About Us</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <div class="product-detail">
+            <!-- Product Images -->
+            <div class="product-images">
+                <img src="images/Vacuum Cleaner.avif" alt="Vacuum Cleaner Main Image">
+            </div>
+
+            <!-- Product Info -->
+            <div class="product-info">
+                <h1>Vacuum Cleaner - Model VC200</h1>
+                <p class="price">$149</p>
+
+                <div class="specs">
+                    <h3>Specifications:</h3>
+                    <ul>
+                        <li>Power: 1200W</li>
+                        <li>Type: Bagless Canister</li>
+                        <li>Filtration: HEPA Filter</li>
+                        <li>Dust Capacity: 2 Liters</li>
+                        <li>Accessories: Crevice tool, brush, extension tube</li>
+                        <li>Warranty: 1 Year</li>
+                    </ul>
+                </div>
+
+                <div class="add-to-cart">
+                    <button class="btn"><i class="fas fa-shopping-cart"></i> Add to Cart</button>
+                    <a href="product.html" class="btn">Back to Catalog</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Customer Reviews -->
+        <div class="reviews">
+            <h3>Customer Reviews:</h3>
+            <div class="review">
+                <h4>Rohit Sharma <span>⭐⭐⭐⭐⭐</span></h4>
+                <p>Powerful suction and easy to maneuver. Cleans efficiently!</p>
+            </div>
+            <div class="review">
+                <h4>Sonia Verma <span>⭐⭐⭐⭐</span></h4>
+                <p>Good vacuum cleaner for its price. Lightweight and compact.</p>
+            </div>
+            <div class="review">
+                <h4>Arjun Patel <span>⭐⭐⭐⭐⭐</span></h4>
+                <p>HEPA filter works great for allergies. Very satisfied!</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script>
+        const hamburger = document.getElementById("hamburger");
+        const menu = document.getElementById("menu");
+        const navLinks = document.querySelectorAll(".site-nav ul li a");
+
+        hamburger.addEventListener("click", () => menu.classList.toggle("show"));
+        navLinks.forEach(link => link.addEventListener("click", () => menu.classList.remove("show")));
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Detail - Ceiling Fan</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <!-- Navbar -->
+    <nav class="site-nav">
+        <div class="site-title">GharBazaar</div>
+        <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+        <ul id="menu">
+            <li><a href="home.html">Home</a></li>
+            <li><a href="offers.html">Offers</a></li>
+            <li><a href="featured.html">Featured</a></li>
+            <li><a href="product.html" class="active">Products</a></li>
+            <li><a href="aboutus.html">About Us</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <div class="product-detail">
+            <!-- Product Images -->
+            <div class="product-images">
+                <img src="images/Ceiling Fan.avif" alt="Ceiling Fan Main Image">
+            </div>
+
+            <!-- Product Info -->
+            <div class="product-info">
+                <h1>Ceiling Fan - Model CF900</h1>
+                <p class="price">$89</p>
+
+                <div class="specs">
+                    <h3>Specifications:</h3>
+                    <ul>
+                        <li>Blade Span: 120 cm</li>
+                        <li>Speed Settings: 7</li>
+                        <li>Motor: Copper Winding</li>
+                        <li>Energy Efficient: Yes</li>
+                        <li>Noise Level: 30dB</li>
+                        <li>Warranty: 2 Years</li>
+                    </ul>
+                </div>
+
+                <div class="add-to-cart">
+                    <button class="btn"><i class="fas fa-shopping-cart"></i> Add to Cart</button>
+                    <a href="product.html" class="btn">Back to Catalog</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Customer Reviews -->
+        <div class="reviews">
+            <h3>Customer Reviews:</h3>
+            <div class="review">
+                <h4>Rohit Sharma <span>⭐⭐⭐⭐⭐</span></h4>
+                <p>Very quiet and efficient. Perfect airflow in my room.</p>
+            </div>
+            <div class="review">
+                <h4>Sonia Verma <span>⭐⭐⭐⭐</span></h4>
+                <p>Stylish design and durable build. Works great.</p>
+            </div>
+            <div class="review">
+                <h4>Arjun Patel <span>⭐⭐⭐⭐⭐</span></h4>
+                <p>Easy to install and energy-saving. Highly satisfied!</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Hamburger menu toggle
+        const hamburger = document.getElementById("hamburger");
+        const menu = document.getElementById("menu");
+        const navLinks = document.querySelectorAll(".site-nav ul li a");
+
+        hamburger.addEventListener("click", () => menu.classList.toggle("show"));
+        navLinks.forEach(link => link.addEventListener("click", () => menu.classList.remove("show")));
+    </script>
+</body>
+
+</html>

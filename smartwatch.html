@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Detail - Smartwatch</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.15.0/gsap.min.js"></script>
+</head>
+
+<body>
+    <!-- Navbar -->
+    <nav class="site-nav">
+        <div class="site-title">GharBazaar</div>
+
+        <!-- Hamburger -->
+        <div class="hamburger" id="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+
+        <!-- Navigation Menu -->
+        <ul id="menu">
+            <li><a href="home.html">Home</a></li>
+            <li><a href="offers.html">Offers</a></li>
+            <li><a href="featured.html">Featured</a></li>
+            <li><a href="product.html" class="active">Products</a></li>
+            <li><a href="aboutus.html">About Us</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <div class="product-detail">
+            <!-- Product Images -->
+            <div class="product-images">
+                <img src="images/smart watch.avif" alt="Smartwatch Main Image">
+            </div>
+
+            <!-- Product Info -->
+            <div class="product-info">
+                <h1>Smartwatch - Model SW2025</h1>
+                <p class="price">$199</p>
+
+                <div class="specs">
+                    <h3>Specifications:</h3>
+                    <ul>
+                        <li>Display: 1.78-inch AMOLED</li>
+                        <li>Connectivity: Bluetooth 5.2, Wi-Fi</li>
+                        <li>Sensors: Heart Rate, SpO2, Sleep Tracker</li>
+                        <li>Battery Life: Up to 7 days</li>
+                        <li>Water Resistance: 5ATM</li>
+                        <li>Compatibility: Android & iOS</li>
+                        <li>Warranty: 1 Year</li>
+                    </ul>
+                </div>
+
+                <div class="add-to-cart">
+                    <button class="btn"><i class="fas fa-shopping-cart"></i> Add to Cart</button>
+                    <a href="product.html" class="btn">Back to Catalog</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Customer Reviews -->
+        <div class="reviews">
+            <h3>Customer Reviews:</h3>
+            <div class="review">
+                <h4>Rohit Sharma <span>⭐⭐⭐⭐⭐</span></h4>
+                <p>Excellent smartwatch! Tracks my workouts perfectly.</p>
+            </div>
+            <div class="review">
+                <h4>Priya Verma <span>⭐⭐⭐⭐</span></h4>
+                <p>Nice design and battery lasts long. Very happy with it.</p>
+            </div>
+            <div class="review">
+                <h4>Amit Patel <span>⭐⭐⭐⭐⭐</span></h4>
+                <p>Accurate heart rate and sleep tracking. Great for health monitoring.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- GSAP + AOS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+    <script>
+        AOS.init({ duration: 1000, once: true });
+
+        // Hamburger menu toggle
+        const hamburger = document.getElementById("hamburger");
+        const menu = document.getElementById("menu");
+
+        hamburger.addEventListener("click", () => {
+            menu.classList.toggle("show");
+        });
+
+        // Close menu on link click
+        const navLinks = document.querySelectorAll(".site-nav ul li a");
+        navLinks.forEach(link => {
+            link.addEventListener("click", () => {
+                menu.classList.remove("show");
+            });
+        });
+    </script>
+</body>
+
+</html>

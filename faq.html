@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAQ - Your Brand</title>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* FAQ-specific overrides */
+        #faq {
+            padding: 100px 10%;
+        }
+
+        #faq h2 {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 50px;
+            color: var(--primary-text-color);
+        }
+
+        .faq-item {
+            background: #fff;
+            margin-bottom: 15px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .faq-question {
+            width: 100%;
+            padding: 20px;
+            border: none;
+            text-align: left;
+            font-size: 1.1rem;
+            font-weight: 500;
+            cursor: pointer;
+            background: var(--primary-text-color);
+            color: var(--primary-bg-color);
+            transition: background 0.3s ease;
+        }
+
+        .faq-question:hover {
+            background: #ff6b35;
+            color: #fff;
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            padding: 0 20px;
+            transition: max-height 0.3s ease, padding 0.3s ease;
+            background: #fff;
+        }
+
+        .faq-answer p {
+            margin: 15px 0;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navbar -->
+    <header id="site-header" class="is--nav">
+        <nav class="site-nav">
+            <div class="site-title">Your Brand</div>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="#faq" class="active">FAQ</a></li>
+                <li><a href="#footer">Contact</a></li>
+            </ul>
+            <div class="copy-right">© 2025</div>
+        </nav>
+    </header>
+
+    <!-- Header -->
+    <section class="cover-image" style="height:300px; display:flex; justify-content:center; align-items:center;">
+        <h1 style="color:white; font-size:3rem; z-index:2;">Frequently Asked Questions</h1>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq">
+        <h2 data-aos="fade-up">FAQs</h2>
+
+        <div class="faq-item" data-aos="fade-up">
+            <button class="faq-question">How do I set up my new refrigerator?</button>
+            <div class="faq-answer">
+                <p>Place the fridge on a flat surface, plug in, and allow 2 hours before first use. Refer to the manual
+                    for detailed instructions.</p>
+            </div>
+        </div>
+
+        <div class="faq-item" data-aos="fade-up" data-aos-delay="100">
+            <button class="faq-question">What is the warranty period for appliances?</button>
+            <div class="faq-answer">
+                <p>All appliances come with a 1-year manufacturer warranty. Extended plans are available at checkout.
+                </p>
+            </div>
+        </div>
+
+        <div class="faq-item" data-aos="fade-up" data-aos-delay="200">
+            <button class="faq-question">Can I schedule service for maintenance?</button>
+            <div class="faq-answer">
+                <p>Yes, schedule service using our online form or call our support team. Technicians will visit at your
+                    convenience.</p>
+            </div>
+        </div>
+
+        <div class="faq-item" data-aos="fade-up" data-aos-delay="300">
+            <button class="faq-question">Do you provide installation assistance?</button>
+            <div class="faq-answer">
+                <p>Professional installation is available for select appliances. Check product details for availability.
+                </p>
+            </div>
+        </div>
+
+        <div class="faq-item" data-aos="fade-up" data-aos-delay="400">
+            <button class="faq-question">What should I do if my appliance is not working?</button>
+            <div class="faq-answer">
+                <p>Check the troubleshooting section in the manual. If the problem persists, contact our support team.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="footer">
+        <p>&copy; 2025 Your Brand. All rights reserved.</p>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="js/script.js"></script>
+    <script>
+        AOS.init({ duration: 1000, once: true });
+
+        // FAQ Accordion
+        const faqQuestions = document.querySelectorAll(".faq-question");
+        faqQuestions.forEach(btn => {
+            btn.addEventListener("click", () => {
+                const answer = btn.nextElementSibling;
+                if (answer.style.maxHeight) {
+                    answer.style.maxHeight = null;
+                    answer.style.padding = "0 20px";
+                } else {
+                    answer.style.maxHeight = answer.scrollHeight + "px";
+                    answer.style.padding = "15px 20px";
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>

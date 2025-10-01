@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Detail - Refrigerator</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.15.0/gsap.min.js"></script>
+</head>
+
+<body>
+    <!-- Navbar -->
+    <nav class="site-nav">
+        <div class="site-title">GharBazaar</div>
+
+        <!-- Hamburger -->
+        <div class="hamburger" id="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+
+        <!-- Navigation Menu -->
+        <ul id="menu">
+            <li><a href="home.html" class="active">Home</a></li>
+            <li><a href="offers.html">Offers</a></li>
+            <li><a href="featured.html">Featured</a></li>
+            <li><a href="product.html">Products</a></li>
+            <li><a href="aboutus.html">Aboutus</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </nav>
+
+
+    <!DOCTYPE html>
+    <html lang="en">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Product Detail - Smartphone</title>
+        <link rel="stylesheet" href="css/style.css">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.15.0/gsap.min.js"></script>
+    </head>
+
+    <body>
+        <!-- Navbar -->
+        <nav class="site-nav">
+            <div class="site-title">GharBazaar</div>
+
+            <!-- Hamburger -->
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+
+            <!-- Navigation Menu -->
+            <ul id="menu">
+                <li><a href="home.html">Home</a></li>
+                <li><a href="offers.html">Offers</a></li>
+                <li><a href="featured.html">Featured</a></li>
+                <li><a href="catalog.html" class="active">Products</a></li>
+                <li><a href="aboutus.html">About Us</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+
+        <div class="container">
+            <div class="product-detail">
+                <!-- Product Images -->
+                <div class="product-images">
+                    <img src="images/smart phone.avif" alt="Smartphone Main Image">
+                </div>
+
+                <!-- Product Info -->
+                <div class="product-info">
+                    <h1>Smartphone - Model X100</h1>
+                    <p class="price">$499</p>
+
+                    <div class="specs">
+                        <h3>Specifications:</h3>
+                        <ul>
+                            <li>Display: 6.5-inch AMOLED</li>
+                            <li>Processor: Octa-core 2.8GHz</li>
+                            <li>RAM: 8GB</li>
+                            <li>Storage: 128GB</li>
+                            <li>Camera: 108MP + 16MP dual camera</li>
+                            <li>Battery: 5000mAh</li>
+                            <li>OS: Android 14</li>
+                            <li>Warranty: 1 Year</li>
+                        </ul>
+                    </div>
+
+                    <div class="add-to-cart">
+                        <button class="btn"><i class="fas fa-shopping-cart"></i> Add to Cart</button>
+                        <a href="product.html" class="btn">Back to Catalog</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Customer Reviews -->
+            <div class="reviews">
+                <h3>Customer Reviews:</h3>
+                <div class="review">
+                    <h4>Rohit Sharma <span>⭐⭐⭐⭐⭐</span></h4>
+                    <p>Amazing display quality and very smooth performance.</p>
+                </div>
+                <div class="review">
+                    <h4>Priya Verma <span>⭐⭐⭐⭐</span></h4>
+                    <p>Great camera and battery life. Slightly heavy though.</p>
+                </div>
+                <div class="review">
+                    <h4>Amit Patel <span>⭐⭐⭐⭐⭐</span></h4>
+                    <p>Excellent value for money. Very happy with the purchase!</p>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- GSAP + AOS -->
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+        <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+        <script>
+            // Navbar active link highlight on scroll
+            const sections = document.querySelectorAll("section, header");
+            const navLinks = document.querySelectorAll(".site-nav ul li a");
+
+            window.addEventListener("scroll", () => {
+                let current = "";
+                sections.forEach((section) => {
+                    const sectionTop = section.offsetTop - 150;
+                    if (scrollY >= sectionTop) {
+                        current = section.getAttribute("id");
+                    }
+                });
+
+                navLinks.forEach((link) => {
+                    link.classList.remove("active");
+                    if (link.getAttribute("href") === "#" + current) {
+                        link.classList.add("active");
+                    }
+                });
+            });
+
+            // GSAP Hero Animations
+            gsap.from("header h1", { y: -100, opacity: 0, duration: 1 });
+            gsap.from("header p", { y: 50, opacity: 0, duration: 1, delay: 0.5 });
+            gsap.from("header a", { scale: 0, opacity: 0, duration: 0.8, delay: 1 });
+
+            // Hamburger menu toggle
+            const hamburger = document.getElementById("hamburger");
+            const menu = document.getElementById("menu");
+
+            hamburger.addEventListener("click", () => {
+                menu.classList.toggle("show");
+            });
+
+            // Close menu on link click
+            navLinks.forEach(link => {
+                link.addEventListener("click", () => {
+                    menu.classList.remove("show");
+                });
+            }); 
+        </script>
+
+    </body>
+
+    </html>
